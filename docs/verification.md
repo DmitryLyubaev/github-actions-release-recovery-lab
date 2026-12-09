@@ -16,6 +16,8 @@ c5cfe3102492a2bdc0130d5d21348c89c2e0e1ac59fa1f0aa5dd65c005b1b9ea
 
 The rerun used `gh run rerun 48229565291 --failed`. GitHub lists the previously successful package job in attempt 2 with the same runner and timestamps as attempt 1. Only the release job executed on a new runner. The downloaded `candidate.tar.gz` independently hashed to the digest recorded in both attempts.
 
+[Sanitised excerpts from the original run](release-evidence.md) preserve the package identity and observed checks after GitHub's downloadable artifacts expire.
+
 The local test suite also passed all three checks in a Linux .NET 10.0.404 SDK container with external networking disabled. The hosted stable URL used loopback on disposable GitHub runners. Each release job reconstructed known-good before staging the candidate.
 
 ## CV bullet
