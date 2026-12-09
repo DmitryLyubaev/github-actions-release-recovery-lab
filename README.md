@@ -4,7 +4,9 @@ Run a .NET 10 release drill on a disposable GitHub-hosted runner. Build the cand
 
 The example uses minimal ASP.NET Core, Bash, and `curl`. A loopback gateway serves `/health` and `/version` from the active slot. The lab packages known-good and candidate from the same sample source with different release markers. Each release job reconstructs all three processes on a fresh runner. Promotion changes the gateway's active slot within that runner. The runner and its endpoints disappear when the job ends.
 
-## Walkthrough
+## Two-minute walkthrough
+
+Open the two completed attempts and the archive digest from the [verification record](docs/verification.md) before presenting.
 
 | Step | Candidate | Stable URL |
 | --- | --- | --- |
@@ -13,10 +15,10 @@ The example uses minimal ASP.NET Core, Bash, and `curl`. A loopback gateway serv
 | Attempt 1 with the original archive | SHA-256 matched, injected HTTP 503 | `known-good`, HTTP 200 |
 | Rerun the failed release job | Same artifact ID and SHA-256, HTTP 200 | `candidate`, HTTP 200 |
 
-1. The package job publishes the known-good fixture and the candidate archive, hashes both, and uploads one GitHub Actions artifact. The successful job exposes both SHA-256 digests and the artifact ID.
-2. The release job downloads that artifact by ID and starts the known-good and gateway processes. It checks the archive bytes before extracting the candidate. The negative check changes a temporary copy of the archive, leaving the original package available for both attempts.
-3. The release job starts the original candidate in its own slot. Attempt 1 injects a readiness failure into the process at startup. A failed candidate probe leaves the active slot pointing to known-good and the job exits with code `69`.
-4. Rerun only the failed release job. Attempt 2 starts the original archive with the injected fault cleared, observes candidate HTTP 200, atomically updates the active slot, and verifies stable health and version. A failed post-promotion stable check restores the known-good route.
+1. **0:00-0:25.** Open the package job. It publishes the known-good fixture and the candidate archive, hashes both, and uploads one GitHub Actions artifact. Point to the candidate digest and artifact ID.
+2. **0:25-0:50.** Show the negative check in attempt 1. The release job changes a temporary copy of the candidate archive and rejects it at the digest gate before extraction.
+3. **0:50-1:20.** Show the original candidate in attempt 1. Its digest matches, then the injected failure returns HTTP 503. The active slot still serves known-good and the release job exits with code `69`.
+4. **1:20-2:00.** Show the failed-job rerun. Attempt 2 downloads the same artifact, confirms the same digest, and sees the candidate return HTTP 200. The release job switches the active slot and verifies that the stable URL serves `candidate`.
 
 ## Run locally
 
