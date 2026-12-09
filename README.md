@@ -31,4 +31,4 @@ bash tests/recovery.sh all .lab-artifacts "$baseline_sha" "$candidate_sha" .lab-
 
 The command runs three checks and saves text evidence for each case. The stable gateway defaults to `http://127.0.0.1:19480`. Set `RECOVERY_STABLE_PORT`, `RECOVERY_BASELINE_PORT`, and `RECOVERY_CANDIDATE_PORT` before running the lab if ports `19480` through `19482` are occupied.
 
-Use the [operator runbook](docs/operator-runbook.md) to run and recover the GitHub Actions drill.
+Use the [operator runbook](docs/operator-runbook.md) to run and recover the GitHub Actions drill. The [verification record](docs/verification.md) links to the hosted failure and recovery attempts.
